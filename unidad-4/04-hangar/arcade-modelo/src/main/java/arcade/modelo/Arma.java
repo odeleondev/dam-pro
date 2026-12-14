@@ -3,26 +3,25 @@ package arcade.modelo;
 import java.util.Objects;
 
 /**
- * Arma que puede llevar una nave. Esta clase ya está terminada: úsala como modelo.
+ * Arma que puede llevar una nave.
+ * @author odeleondev
+ * @version 1.0.0
  */
 public class Arma {
-    private final String nombre;
-    private final int impacto;
+    private String nombre;
+    private int impacto;
 
     /**
      * Crea un arma.
      *
-     * @param nombre  nombre del arma, por ejemplo "LASER"
-     * @param impacto daño que hace cada disparo; debe ser positivo
+     * @param sNombre nombre del arma, por ejemplo "LASER"
+     * @param iImpacto danio que hace cada disparo; debe ser positivo
      * @throws IllegalArgumentException si el impacto no es positivo
-     * @throws NullPointerException     si el nombre es null
+     * @throws NullPointerException si el nombre es null
      */
-    public Arma(String nombre, int impacto) {
-        if (impacto <= 0) {
-            throw new IllegalArgumentException("el impacto debe ser positivo");
-        }
-        this.nombre = Objects.requireNonNull(nombre, "el arma necesita un nombre");
-        this.impacto = impacto;
+    public Arma(String sNombre, int iImpacto) {
+        setImpacto(iImpacto);
+        setNombre(sNombre);
     }
 
     /**
@@ -34,6 +33,12 @@ public class Arma {
         return nombre;
     }
 
+    public void setNombre(String sNombre) {
+        if (sNombre == null || sNombre.isBlank()) {
+            throw new IllegalStateException("El nombre del arma no puede ser nulo o vacio");
+        }
+        this.nombre = sNombre;
+    }
     /**
      * Devuelve el daño de cada disparo.
      *
@@ -43,6 +48,12 @@ public class Arma {
         return impacto;
     }
 
+    public void setImpacto(int iImpacto) {
+        if (iImpacto <= 0) {
+            throw new IllegalArgumentException("el impacto debe ser positivo");
+        }
+        this.impacto = iImpacto;
+    }
     /**
      * Devuelve nombre e impacto, por ejemplo "LASER (10 de impacto)".
      *

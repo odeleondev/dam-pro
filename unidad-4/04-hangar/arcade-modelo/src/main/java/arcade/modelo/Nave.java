@@ -5,34 +5,35 @@ import java.util.Objects;
 /**
  * Nave del jugador en ASTRO PIXEL.
  *
- * Completa los TODO de uno en uno. Después de cada uno, vuelve a crear el JAR
- * y ejecuta el comprobador para ver cuántas pruebas pasan.
+ * @author odeleondev
+ * @version 1.0.0
  */
 public class Nave {
-    /** Número máximo de vidas de cualquier nave. */
-    public static final int MAX_VIDAS = 9;
 
+    public static final int MAX_VIDAS = 9;
+    //MAYUSCULAS_MAYUSCULA
     private String nombre;
     private int vidas;
-    private Arma arma;   // composición: la nave TIENE UN arma
+    private Arma arma;
+    private Propulsor[] propulsores = new Propulsor[4];
+
 
     /**
      * Crea una nave.
      *
      * @param nombre nombre de la nave; no puede quedar en blanco
-     * @param vidas  vidas iniciales, entre 1 y MAX_VIDAS
-     * @param arma   arma inicial; no puede ser null
-     * @throws IllegalArgumentException si el nombre o las vidas no son válidos
-     * @throws NullPointerException     si el arma es null
+     * @param iVidas vidas iniciales, entre 1 y MAX_VIDAS
+     * @param arma arma inicial; no puede ser null
+     * @throws IllegalArgumentException si el nombre o las vidas no son validos
+     * @throws NullPointerException si el arma es null
      */
     public Nave(String nombre, int iVidas, Arma arma) {
         vidas = validarVidas(iVidas);
-        if (arma == null) {
-            throw new IllegalArgumentException("La nave no puede ser null");
-        }
-
         this.nombre = validarNombre(nombre);
-        this.arma = Objects.requireNonNull(arma, "la nave necesita un arma");
+        if (arma == null) {
+            throw new NullPointerException("La nave no puede ser null");
+        }
+        this.arma = arma;
     }
 
     /**
@@ -42,7 +43,9 @@ public class Nave {
      * @return true si está entre 1 y MAX_VIDAS, ambos incluidos
      */
     public static boolean vidasValidas(int iVidas) {
-        validarVidas(iVidas);
+        if (iVidas < 1 || iVidas > MAX_VIDAS) {
+            return false;
+        }
         return true;
     }
 
@@ -58,14 +61,13 @@ public class Nave {
     /**
      * Cambia el nombre de la nave.
      *
-     * @param nombre nuevo nombre; no puede ser null ni quedar en blanco
+     * @param sNombre String nuevo nombre; no puede ser null ni quedar en blanco
      * @throws IllegalArgumentException si el nombre está en blanco
      */
-    public void setNombre(String nombre) {
-        this.nombre = validarNombre(nombre);
+    public void setNombre(String sNombre) {
+        this.nombre = validarNombre(sNombre);
     }
 
-    /** Validación compartida por el constructor y el setter. */
     private static String validarNombre(String nombre) {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("el nombre no puede quedar en blanco");
@@ -73,12 +75,13 @@ public class Nave {
         return nombre.trim();
     }
 
-    private static int validarVidas (int iVidas) {
-        if (iVidas < 1 || iVidas > MAX_VIDAS) {
+    private static int validarVidas(int iVidas) {
+        if (iVidas<1 || iVidas > MAX_VIDAS) {
             throw new IllegalArgumentException("El numero de vidas es erroneo");
         }
         return iVidas;
     }
+
     /**
      * Devuelve las vidas que le quedan.
      *
@@ -89,7 +92,7 @@ public class Nave {
     }
 
     /**
-     * Setter que modfica las vidas de la nave
+     * Setter que modidica las vidas de la nave
      * @param iVidas
      */
     public void setVidas(int iVidas) {
@@ -122,10 +125,13 @@ public class Nave {
      * @return true cuando a la nave no le quedan vidas
      */
     public boolean isDestruida() {
-        if (vidas == 0) {
-            return true;
-        }
-        return false;
+/**
+ if(vidas == 0) {
+ return true;
+ }
+ return false;
+ **/
+        return vidas == 0;
     }
 
     /**
@@ -135,10 +141,10 @@ public class Nave {
      * @throws IllegalStateException si la nave está destruida
      */
     public String disparar() {
-        // TODO 5: si la nave está destruida, lanza
-        //         new IllegalStateException("una nave destruida no puede disparar")
-        //         Si no, devuelve nombre + " dispara: " + arma
-        return "";
+        if (isDestruida()) {
+            throw new IllegalStateException("una nave destruida no puede disparar");
+        }
+        return getNombre() + " dispara:" +arma;
     }
 
     /**
@@ -158,8 +164,7 @@ public class Nave {
      */
     @Override
     public String toString() {
-        // TODO 6: devuelve nombre + " | vidas: " + vidas + " | arma: " + arma
-        return super.toString();
+        return getNombre() + " | " +getVidas() + " | arma:" + arma;
     }
 
     /**
@@ -179,11 +184,11 @@ public class Nave {
         return nombre.equals(nave.nombre);
     }
 
-    /**
-     * Devuelve código hash coherente con equals.
-     *
-     * @return código hash coherente con equals
-     */
+/**
+ * Devuelve código hash coherente con equals.
+ *
+ * @return código hash coherente con equals
+ */
     @Override
     public int hashCode() {
         return Objects.hash(nombre);
