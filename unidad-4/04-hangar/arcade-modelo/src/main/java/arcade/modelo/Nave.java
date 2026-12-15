@@ -4,7 +4,6 @@ import java.util.Objects;
 
 /**
  * Nave del jugador en ASTRO PIXEL.
- *
  * @author odeleondev
  * @version 1.0.0
  */
@@ -15,8 +14,7 @@ public class Nave {
     private String nombre;
     private int vidas;
     private Arma arma;
-    private Propulsor[] propulsores = new Propulsor[4];
-
+    private Propulsor[] propulsores;
 
     /**
      * Crea una nave.
@@ -34,6 +32,11 @@ public class Nave {
             throw new NullPointerException("La nave no puede ser null");
         }
         this.arma = arma;
+        propulsores = new Propulsor[4];
+        propulsores[0] = new Propulsor(500);
+        propulsores[1] = new Propulsor(1000);
+        propulsores[2] = new Propulsor(2);
+        propulsores[3] = new Propulsor(200);
     }
 
     /**
@@ -76,7 +79,7 @@ public class Nave {
     }
 
     private static int validarVidas(int iVidas) {
-        if (iVidas<1 || iVidas > MAX_VIDAS) {
+        if (iVidas < 1 || iVidas > MAX_VIDAS) {
             throw new IllegalArgumentException("El numero de vidas es erroneo");
         }
         return iVidas;
@@ -93,6 +96,7 @@ public class Nave {
 
     /**
      * Setter que modidica las vidas de la nave
+     *
      * @param iVidas
      */
     public void setVidas(int iVidas) {
@@ -111,7 +115,10 @@ public class Nave {
         return arma;
     }
 
-    /** Resta una vida. Las vidas nunca bajan de 0. */
+    /**
+     * Resta una vida. Las vidas nunca bajan de 0.
+     * Funcion que resta una vida. Las vidas siempre serán >= 0.
+     */
     public void recibirImpacto() {
         if (vidas < 1) {
             return;
@@ -141,10 +148,11 @@ public class Nave {
      * @throws IllegalStateException si la nave está destruida
      */
     public String disparar() {
-        if (isDestruida()) {
-            throw new IllegalStateException("una nave destruida no puede disparar");
+
+        if(isDestruida()){
+            throw new IllegalStateException("Una nave destruida no puede disparar");
         }
-        return getNombre() + " dispara:" +arma;
+        return getNombre() + " dispara: " + arma;
     }
 
     /**
@@ -164,7 +172,7 @@ public class Nave {
      */
     @Override
     public String toString() {
-        return getNombre() + " | " +getVidas() + " | arma:" + arma;
+        return nombre + " vidas: " + vidas + " | ARMA: " + arma;
     }
 
     /**
@@ -184,13 +192,28 @@ public class Nave {
         return nombre.equals(nave.nombre);
     }
 
-/**
- * Devuelve código hash coherente con equals.
- *
- * @return código hash coherente con equals
- */
-    @Override
-    public int hashCode() {
-        return Objects.hash(nombre);
+    /**
+     * Función que calcula la velocidad de la nave.
+     * @return int con la velocidad actual de la nave.
+     */
+    public int velocidad() {
+        int resultado = 0;
+        for (Propulsor propulsor:propulsores) {
+            resultado = resultado + propulsor.getVelocidad();
+        }
+        return resultado;
+    }
+
+    /**
+     * Función que apaga un proplsor de la nave.
+     * @param inumeroPropulsor int que indica el propulsor que deseamos apagar
+     * @return boolen tru/false si ha sido posible apagar
+     */
+    public boolean apagarPropulsor(int inumeroPropulsor) {
+        if (inumeroPropulsor < 0 || inumeroPropulsor >= propulsores.length) {
+            throw new IllegalStateException("El propulsor indicado es incorrecto.");
+        }
+        propulsores[inumeroPropulsor].setVelocidad(0);
+        return true;
     }
 }

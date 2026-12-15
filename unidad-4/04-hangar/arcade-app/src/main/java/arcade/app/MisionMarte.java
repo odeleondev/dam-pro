@@ -13,5 +13,8 @@ public class MisionMarte {
 
         rayo.cambiarArma(new Arma("MISIL", 25));
         System.out.println(rayo.disparar());
+        System.out.println("Velocidad de la nave: "+rayo.velocidad());
+        rayo.apagarPropulsor(1);
+        System.out.println("Velocidad de la nave actualizada: "+rayo.velocidad());
     }
 }
