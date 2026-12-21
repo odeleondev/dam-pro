@@ -1,0 +1,94 @@
+package ies.puerto.es.mision2;
+
+import java.util.Objects;
+import java.util.UUID;
+
+// TODO: Documenta esta clase con JavaDoc.
+public class Guerrero {
+    private final String identificador;
+    private String nombre;
+    private final Arma arma;
+
+    // TODO: Implementar y documentar.
+    public Guerrero() {
+        this.identificador = UUID.randomUUID().toString();
+        this.arma = new Arma();
+        this.nombre = "Guerrero";
+    }
+
+    // TODO: Implementar y documentar.
+    public Guerrero(String identificador) {
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.arma = new Arma();
+        this.nombre = "Guerrero";
+    }
+
+    // TODO: Implementar y documentar.
+    public Guerrero(String identificador, String nombre, Arma arma) {
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        if (arma == null) {
+            throw new NullPointerException();
+        }
+        this.identificador = identificador;
+        this.arma = arma;
+        this.nombre = nombre;
+    }
+
+    // TODO: Implementar y documentar.
+    public String getIdentificador() {
+        return identificador;
+    }
+
+    // TODO: Implementar y documentar.
+    public String getNombre() {
+        return nombre;
+    }
+
+    // TODO: Implementar y documentar.
+    public Arma getArma() {
+        return arma;
+    }
+
+    // TODO: Implementar y documentar.
+    public void setNombre(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
+    }
+
+    // TODO: Implementar y documentar.
+    public int atacar() {
+        return arma.atacar();
+    }
+
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Guerrero guerrero = (Guerrero) object;
+        return Objects.equals(identificador, guerrero.identificador);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(identificador);
+    }
+
+    @Override
+    public String toString() {
+        return "Guerrero{" +
+                "identificador='" + identificador + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", arma=" + arma +
+                '}';
+    }
+}
