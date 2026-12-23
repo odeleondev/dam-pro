@@ -1,50 +1,95 @@
 package ies.puerto.es.reto5;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase del monedero
+ * @author odeleondev
+ * @version 1.0.0
+ */
 public class Monedero {
+    private final String identificador;
+    private final int saldo;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor por defecto de la clase
+     */
     public Monedero() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.saldo = 100;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor del monedero con identificador
+     * @param identificador String valor unico del monedero
+     */
     public Monedero(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.saldo = 100;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor del monedero con las caracteristicas
+     * @param identificador String valor unico del monedero
+     * @param saldo int saldo en el monedero
+     */
     public Monedero(String identificador, int saldo) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.saldo = saldo;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Identificador del monedero
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return this.identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Saldo del monedero
+     * @return int
+     */
     public int getSaldo() {
-        throw new UnsupportedOperationException("TODO");
+        return this.saldo;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Funcion que se realiza cuando se gasta el saldo
+     * @param cantidad int cantidad del gasto
+     * @return int
+     */
     public boolean gastar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0 || cantidad > 100) {
+            return false;
+        }
+        return true;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Monedero monedero = (Monedero) o;
+        return Objects.equals(identificador, monedero.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Monedero{" +
+                "identificador='" + identificador + '\'' +
+                ", saldo=" + saldo +
+                '}';
     }
 }

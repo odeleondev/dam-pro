@@ -6,6 +6,7 @@ package ies.puerto.es.mision0;
  * @version 1.0
  */
 public class Pila {
+
     /** Capacidad inicial predeterminada. */
     public static final int CAPACIDAD_DEFECTO = 10;
     private final String identificador;
@@ -36,7 +37,13 @@ public class Pila {
      * @throws IllegalArgumentException si los valores no son válidos
      */
     public Pila(String identificador, int capacidad, int energia) {
-        texto(identificador); if(capacidad<=0 || energia<0 || energia>capacidad)throw new IllegalArgumentException(); this.identificador = identificador; this.capacidad = capacidad; this.energia = energia; 
+        texto(identificador);
+        if(capacidad<=0 || energia<0 || energia>capacidad) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.capacidad = capacidad;
+        this.energia = energia;
     }
 
     /**

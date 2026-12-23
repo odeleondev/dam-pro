@@ -1,50 +1,75 @@
 package ies.puerto.es.reto7;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Objeto {
+    private final String identificacion;
+    private String nombre;
 
     // TODO: Implementar y documentar.
     public Objeto() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificacion = UUID.randomUUID().toString();
+        this.nombre = "Gema";
     }
 
     // TODO: Implementar y documentar.
     public Objeto(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificacion = identificador;
+        this.nombre = "Gema";
     }
 
     // TODO: Implementar y documentar.
     public Objeto(String identificador, String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificacion = identificador;
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return this.identificacion;
     }
 
     // TODO: Implementar y documentar.
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return this.nombre;
     }
 
     // TODO: Implementar y documentar.
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Objeto objeto = (Objeto) o;
+        return Objects.equals(identificacion, objeto.identificacion);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificacion);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Objeto{" +
+                "identificacion='" + identificacion + '\'' +
+                ", nombre='" + nombre + '\'' +
+                '}';
     }
 }

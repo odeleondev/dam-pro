@@ -32,6 +32,9 @@ public class Cofre {
             throw new IllegalArgumentException();
         }
         this.identificador = identificador;
+        if (cerradura == null) {
+            throw new NullPointerException();
+        }
         this.cerradura = cerradura;
         this.tesoro = tesoro;
     }
@@ -43,6 +46,9 @@ public class Cofre {
 
     // TODO: Implementar y documentar.
     public Cerradura getCerradura() {
+        if (cerradura == null) {
+            throw new NullPointerException();
+        }
         return this.cerradura;
     }
 
@@ -53,12 +59,17 @@ public class Cofre {
 
     // TODO: Implementar y documentar.
     public boolean abrir(String intento) {
-        throw new UnsupportedOperationException("TODO");
+        return cerradura.intentarAbrir(intento);
     }
 
     // TODO: Implementar y documentar.
     public int recoger() {
-        throw new UnsupportedOperationException("TODO");
+        if (cerradura != null && cerradura.getAbierta()) {
+            int cantidad = tesoro;
+            tesoro = 0;
+            return cantidad;
+        }
+        return 0;
     }
 
     @Override

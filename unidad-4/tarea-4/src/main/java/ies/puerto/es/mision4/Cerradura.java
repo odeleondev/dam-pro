@@ -32,33 +32,46 @@ public class Cerradura {
             throw new IllegalArgumentException();
         }
         this.identificador = identificador;
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException();
+        }
         this.codigo = codigo;
         this.abierta = abierta;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
         return this.identificador;
     }
 
     // TODO: Implementar y documentar.
     public String getCodigo() {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException();
+        }
         return this.codigo;
     }
 
     // TODO: Implementar y documentar.
     public boolean getAbierta() {
-        return this.abierta;
+        return abierta;
     }
 
     // TODO: Implementar y documentar.
     public boolean intentarAbrir(String intento) {
-        throw new UnsupportedOperationException("TODO");
+        if (intento == null || !intento.equals(codigo)) {
+            return false;
+        }
+        this.abierta = true;
+        return true;
     }
 
     // TODO: Implementar y documentar.
     public void cerrar() {
-        throw new UnsupportedOperationException("TODO");
+        this.abierta = false;
     }
 
     @Override

@@ -3,7 +3,11 @@ package ies.puerto.es.mision2;
 import java.util.Objects;
 import java.util.UUID;
 
-// TODO: Documenta esta clase con JavaDoc.
+/**
+ * Clase de un arma
+ * @author odeleondev
+ * @version 1.0.0
+ */
 public class Arma {
     private final String identificador;
     private final int danio;
@@ -31,7 +35,12 @@ public class Arma {
         this.durabilidad = 3;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor con todas las caracteristicas
+     * @param identificador String valor unico del arma
+     * @param danio int daño del arma
+     * @param durabilidad int durabilidad del arma
+     */
     public Arma(String identificador, int danio, int durabilidad) {
         if (identificador == null || identificador.isBlank()) {
             throw new IllegalArgumentException();
@@ -44,22 +53,34 @@ public class Arma {
         this.durabilidad = durabilidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Identificador del arma
+     * @return String
+     */
     public String getIdentificador() {
         return this.identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Daño del arma
+     * @return int
+     */
     public int getDanio() {
         return this.danio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Durabilidad del arma
+     * @return int
+     */
     public int getDurabilidad() {
         return this.durabilidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Función que realiza el arma al atacar
+     * @return int
+     */
     public int atacar() {
         if (durabilidad < 1) {
             return 0;

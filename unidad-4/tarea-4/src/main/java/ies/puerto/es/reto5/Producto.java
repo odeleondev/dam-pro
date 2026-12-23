@@ -1,55 +1,111 @@
 package ies.puerto.es.reto5;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Clase del producto
+ * @author odeleondev
+ * @version 1.0.0
+ */
 public class Producto {
+    private final String identificador;
+    private String nombre;
+    private final int precio;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Construtor por defecto del producto
+     */
     public Producto() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.nombre = "Poción";
+        this.precio = 30;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor del producto con identificador
+     * @param identificador String valor unico del producto
+     */
     public Producto(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.nombre = "Poción";
+        this.precio = 30;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Constructor de la clase con todas las caracteristicas
+     * @param identificador String valor unico del producto
+     * @param nombre String nombre del producto
+     * @param precio int precio del producto
+     */
     public Producto(String identificador, String nombre, int precio) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
+        this.precio = precio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Identificador del producto
+     * @return String
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return this.identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Nombre del producto
+     * @return String
+     */
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return this.nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Precio del producto
+     * @return int
+     */
     public int getPrecio() {
-        throw new UnsupportedOperationException("TODO");
+        return this.precio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Programación defensiva del nombre
+     * @param nombre String nombre del producto
+     */
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Producto producto = (Producto) o;
+        return Objects.equals(identificador, producto.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Producto{" +
+                "identificador='" + identificador + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", precio=" + precio +
+                '}';
     }
 }

@@ -1,31 +1,45 @@
 package ies.puerto.es.reto7;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Aventurero {
+    private final String identificador;
+    private final Inventario inventario;
 
     // TODO: Implementar y documentar.
     public Aventurero() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.inventario = new Inventario();
     }
 
     // TODO: Implementar y documentar.
     public Aventurero(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.inventario = new Inventario();
     }
 
     // TODO: Implementar y documentar.
     public Aventurero(String identificador, Inventario inventario) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.inventario = inventario;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return this.identificador;
     }
 
     // TODO: Implementar y documentar.
     public Inventario getInventario() {
-        throw new UnsupportedOperationException("TODO");
+        return this.inventario;
     }
 
     // TODO: Implementar y documentar.
@@ -33,18 +47,23 @@ public class Aventurero {
         throw new UnsupportedOperationException("TODO");
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Aventurero that = (Aventurero) o;
+        return Objects.equals(identificador, that.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Aventurero{" +
+                "identificador='" + identificador + '\'' +
+                ", inventario=" + inventario +
+                '}';
     }
 }
